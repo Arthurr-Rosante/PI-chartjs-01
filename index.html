@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividade - Chart.JS - Entrega</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body class="min-h-screen w-full p-4">
+    <div class="max-w-5xl w-full mx-auto flex flex-col items-center justify-center space-y-4">
+        <div class="w-content text-right">
+            <h1 class="text-4xl font-bold">Chart.JS - Atividade 01</h1>
+            <p>Feito por: <span class="font-bold">Arthur Rocha Rosante</span></p>
+        </div>
+        <div class="w-full flex flex-col space-y-2 p-6">
+            <h2 class="text-2xl font-bold">1. Gráfico em Linhas</h2>
+            <canvas id="lineChart"></canvas>
+        </div>
+        <div class="w-full flex flex-col space-y-2 p-6">
+            <h2 class="text-2xl font-bold">2. Gráfico em Barras</h2>
+            <canvas id="barChart"></canvas>
+        </div>
+
+    </div>
+
+</body>
+</html>
+<script>
+    const lineChart = document.getElementById("lineChart");
+    const barChart = document.getElementById("barChart");
+
+    
+    // === Gráfico em Linhas === //
+    const lineChartLabels = ['12:00', '13:00', '14:00', '15:00', '16:00', '17:00'];
+    const lineChartTempDataset = [30, 29, 28, 25, 22, 23];
+    const lineChartHumidityDataset = [80, 82, 80, 85, 80, 83];
+    new Chart(lineChart, {
+        type: 'line',
+        data: {
+        labels: lineChartLabels,
+        datasets: [{
+            label: 'Temperatura',
+            data: lineChartTempDataset,
+            borderWidth: 1,
+        },
+        {
+            label: 'Umidade',
+            data: lineChartHumidityDataset,
+            borderWidth: 1,
+        }]
+        },
+    });
+
+// === Gráfico em Barras === //
+    const barChartLabels = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho'];
+    const barChartTempDataset = [30, 29, 28, 25, 22, 23];
+    const barChartHumidityDataset = [80, 82, 80, 85, 80, 83];
+    new Chart(barChart, {
+    type: 'bar',
+    data: {
+      labels: barChartLabels,
+      datasets: [{
+        label: 'Temperatura Média',
+        data: [30, 29, 28, 25, 22, 23],
+        borderWidth: 1
+      },
+    {
+        label: 'Umidade Média',
+        data: [80, 82, 80, 85, 80, 83],
+        borderWidth: 1
+      }]
+    },
+  });
+</script>
